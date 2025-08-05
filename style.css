@@ -1,0 +1,279 @@
+@import url("https://fonts.googleapis.com/css?family=Roboto:300");
+
+html {
+  height: auto;
+  min-height: 100%;
+}
+
+body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(to right bottom, #873572, black);
+  font-family: "Roboto", sans-serif;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+a {
+  display: inline-block;
+  color: lightgrey;
+  font-size: 16px;
+  font-family: "Roboto", sans-serif;
+  white-space: nowrap;
+  padding: 12px;
+  border: 1px solid white;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: all 0.15s ease-in-out;
+}
+
+a:hover {
+  background: rgba(0, 0, 0, 0.23);
+  color: white;
+  transform: scale(1.03);
+  text-decoration: none;
+}
+a:active {
+  transform: scale(0.98);
+}
+
+/* Main container for products and sidebar */
+.container {
+  background: white;
+  max-width: 1200px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  gap: 30px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Product section */
+.products {
+  flex: 1 1 65%;
+}
+
+#productGrid {
+  flex: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.products h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: bold;
+  color: black;
+  text-align: center;
+}
+
+/* Grid layout for product cards */
+.grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+/* Product card styling */
+.card {
+  border: 1px solid #ddd;
+  padding: 12px;
+  background: #fdfdfd;
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+}
+
+.card h3 {
+  font-size: 1rem;
+  margin: 10px 0 5px;
+  font-weight: bold;
+}
+
+.card p {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+/* Add-to-cart button */
+.card button {
+  padding: 8px 12px;
+  width: 100%;
+  background: #D3D3D3;
+  border: 1px solid #000;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.card button.added {
+  background: #444;
+  color: #fff;
+}
+
+/* Sidebar styling for cart summary */
+.sidebar {
+  border: 2px solid #000;
+  padding: 16px;
+  background: #fafafa;
+  max-width: 350px;
+  max-height: 600px;
+  margin-top: 70px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.sidebar h2 {
+  font-size: 1.2rem;
+  margin-bottom: 6px;
+}
+
+.sidebar p {
+  font-size: 0.85rem;
+  color: black;
+  margin-bottom: 10px;
+}
+
+/* Progress bar for visual cart progress */
+.progress-bar {
+  background: #eee;
+  height: 6px;
+  width: 100%;
+  margin: 10px 0;
+  border-radius: 3px;
+}
+
+.progress {
+  height: 6px;
+  background: #000;
+  width: 0%;
+  transition: width 0.3s ease;
+  border-radius: 3px;
+}
+
+/* List of selected items in cart */
+.selected-list {
+  margin: 15px 0;
+  min-height: 60px;
+}
+
+/* Individual item in cart */
+.selected-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.selected-item img {
+  width: 50px;
+  margin-right: 10px;
+}
+
+.selected-item p {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+/* Pricing summary section */
+.summary {
+  margin-top: 10px;
+}
+
+.summary .row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.summary .total {
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* CTA button styling */
+#ctaButton {
+  margin-top: 10px;
+  padding: 12px;
+  background: #000;
+  color: white;
+  border: none;
+  width: 100%;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+#ctaButton:disabled {
+  background: #444;
+  cursor: not-allowed;
+}
+
+/* Confirmation UI when product added to cart */
+.added-to-cart {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.added-to-cart .left-text {
+  margin-left: 10px;
+}
+
+.added-to-cart .right-tick {
+  margin-right: 10px;
+}
+
+/* Quantity stepper (increment/decrement) in cart sidebar */
+.quantity-stepper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.quantity-stepper button {
+  background-color: #eee;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.quantity-stepper span {
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .container {
+    flex-direction: column;
+  }
+  .sidebar {
+    max-width: 100%;
+    margin-top: 24px;
+  }
+}

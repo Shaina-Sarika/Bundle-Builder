@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Category tabs</title>
+
+  <!-- Linking external CSS for styling -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Main container for layout -->
+  <main class="container">
+
+    <!-- Product Section (Left side) -->
+    <section class="products">
+      <h1>Buy 3 and Save 30%</h1>
+
+      <!-- Grid to display product cards -->
+      <div class="grid" id="productGrid">
+        <!-- JavaScript will dynamically inject product cards here -->
+      </div>
+    </section>
+    
+    <!-- Sidebar Section (Right side) -->
+    <aside class="sidebar">
+      <h2>Create a Bundle</h2>
+      <p>Add at least <strong>3 products</strong> and <strong>Save 30%</strong>.</p>
+
+      <!-- Progress bar that shows bundle creation progress -->
+      <div class="progress-bar"><div id="progress" class="progress"></div></div>
+
+      <!-- List of selected products -->
+      <div class="selected-list" id="selectedList">
+        <!-- JavaScript will dynamically inject selected product summaries here -->
+      </div>
+
+      <!-- Summary section showing discount and subtotal -->
+      <div class="summary">
+        <div class="row">
+          <span>Discount</span>
+          <span id="discount">– $0.00</span>
+        </div>
+        <div class="row total">
+          <strong>Subtotal</strong>
+          <strong id="subtotal">$0.00</strong>
+        </div>
+
+        <!-- CTA Button: Initially disabled until 3 products are added -->
+        <button id="ctaButton" disabled>Add 3 Items to Proceed</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Linking external JavaScript for dynamic functionality -->
+  <script src="script.js"></script>
+</body>
+</html>
